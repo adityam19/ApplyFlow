@@ -106,7 +106,16 @@
 
 ---
 
-## 6. Remaining Blockers
-1. **Mandatory Code0 AI activities (`PENDING`):** All 5 staged tasks in `CODE0_USAGE.md` await genuine completion in VS Code once OpenRouter's free-tier daily quota resets (typically `00:00 UTC` = `05:30 IST`) or using an authorized CLI.
+## 6. CodeZero Review Activities & Backlog Alignment
+
+Five genuine read-only CodeZero (`frigga.code0@2.3.5`) review sessions were logged in [`CODE0_USAGE.md`](CODE0_USAGE.md):
+- **Activities 1, 2, 3, and 5:** `COMPLETED` (review/analysis only — **no code modified and no new tests added or executed**).
+- **Activity 4 (React Component Debugging & Review):** `PARTIAL — REVIEW COMPLETED, FIXES NOT IMPLEMENTED`.
+- **Independent verification:** Findings were checked read-only against the actual source files (non-transactional `deleteMany`/status-update writes, missing `.limit()` on `listInterviews`, local `setHours` date filter, missing model-level email `match:`, validators without `.strict()`, missing `AbortController`, duplicate reload on `page > 1`, `aria-invalid`/`aria-describedby` enhancement opportunities, and test gaps).
+
+---
+
+## 7. Remaining Gaps / Blockers
+1. **Optional CodeZero review follow-ups (not implemented):** Recommended backend/frontend improvements and 5 additional test areas are documented as future backlog items in `CODE0_USAGE.md`. *(All 19 existing automated tests pass unchanged.)*
 2. **Persistent MongoDB verification (`PENDING`):** Optional Atlas M0 setup + `npm --prefix server run verify:db`.
 3. **Git commit author, GitHub push & submission email:** Awaiting user confirmation and explicit approval before publishing/sending.

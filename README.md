@@ -114,7 +114,7 @@ Apply-Flow/
 │   └── screenshots/            # Real screenshots captured from the running app
 ├── .env.example
 ├── .gitignore
-├── CODE0_USAGE.md              # Honest Code0 compatibility & 5 staged VS Code tasks
+├── CODE0_USAGE.md              # 5 genuine CodeZero review activities & verification log
 ├── REQUIREMENTS.md             # Requirements, risks & traceability matrix
 ├── SETUP_LOG.md                # Actual Mac environment audit & setup log
 ├── TEST_REPORT.md              # Automated & live E2E test results + audit notes
@@ -256,26 +256,27 @@ All screenshots below were captured directly from the live running application (
 
 ---
 
-## 8. AI Development Experience — Code0 Usage
+## 8. AI Development Experience — CodeZero Usage
 
-> **Integrity statement:** Antigravity (`2.42.0`) was used as the primary development environment to scaffold, audit, test, and document ApplyFlow. The required **Code0 VS Code extension** (`frigga.code0@2.3.5`, https://marketplace.visualstudio.com/items?itemName=frigga.code0) is **installed in Visual Studio Code (`1.151.1`)**. At the time of this audit (`19 Dec 2026`), OpenRouter's free-model daily quota was exhausted and no supported local agent CLI (`claude`, `codex`, `copilot`, `cursor-agent`) was installed. **No Code0 AI usage is fabricated or claimed here.**
+ApplyFlow was scaffolded and tested with **Google Antigravity (`2.42.0`)**, and **five genuine CodeZero VS Code extension (`frigga.code0@2.3.5`) review and analysis sessions** were completed against the repository (https://marketplace.visualstudio.com/items?itemName=frigga.code0).
 
-### 9. Specific Tasks Staged for Code0 in VS Code (`CODE0_USAGE.md`)
+- **Underlying provider note:** The specific underlying LLM provider used inside CodeZero was not explicitly included in the recorded session summaries, and exact session timestamps/verbatim transcripts were not archived; none have been fabricated.
+- **Code edits policy:** All five CodeZero activities were **read-only reviews and analysis** — no source files were modified and no new tests were added or executed during those sessions. Recommendations are clearly separated from implemented features in [`CODE0_USAGE.md`](CODE0_USAGE.md).
 
-Complete and record genuine outputs for these **5 structured tasks** inside VS Code with Code0 before finalizing submission (full prompts and verification checklists are in [`CODE0_USAGE.md`](CODE0_USAGE.md)):
+### 9. Five Specific CodeZero Activities (`CODE0_USAGE.md`)
 
-1. **Architecture Understanding** — Trace `GET/POST /api/applications` across auth, CORS, Zod validation, safe regex search, pagination, and centralized error handling *(Status: Pending)*.
-2. **Express API Review** — Audit REST status codes, response envelopes, ownership scoping (`req.user._id`), and workflow edge cases across controllers *(Status: Pending)*.
-3. **MongoDB Model & Validation Review** — Review Mongoose schemas, compound indexes, Zod schemas, UTC dates, and URL/query safety *(Status: Pending)*.
-4. **React Component Debugging / Review** — Review `ApplicationModal.jsx` and `ApplicationsPage.jsx` for accessibility, edit-state edge cases, and empty/error UX *(Status: Pending)*.
-5. **Backend & Frontend Testing Review** — Identify top untested edge cases across `server/tests/api.test.js` and `client/src/__tests__/` and add focused Vitest tests *(Status: Pending)*.
+1. **Architecture Understanding (`COMPLETED`)** — Inspected the frontend, backend, Express routes, MongoDB models, authentication, validation, security, and testing layout; verified layer separation across the monorepo *(no files modified)*.
+2. **Express API Review (`COMPLETED`)** — Inspected `applicationController.js`, `interviewController.js`, `dashboardController.js`, `applicationRoutes.js`, and `errorHandler.js`. Flagged non-transactional cascade delete / multi-step interview creation, status sync edge cases, unbounded interview listing, and server-local timezone date filtering *(recommendations only; no files modified)*.
+3. **MongoDB Models & Validation Review (`COMPLETED`)** — Inspected `User.js`, `Application.js`, `Interview.js`, and all three Zod validators. Highlighted model-level email `match:`, referential integrity, compound indexes, explicit timezone validation, URL hostname checks, Zod `.strict()`, and unique-index deployment notes *(recommendations only; no files modified)*.
+4. **React Component Debugging & Review (`PARTIAL — REVIEW COMPLETED, FIXES NOT IMPLEMENTED`)** — Inspected `ApplicationModal.jsx`, `ApplicationsPage.jsx`, `ApplicationDetailPage.jsx`, and `services.js`. Identified optional-field handling, stale async responses (no `AbortController`), overlapping/refresh loading states, mutation-toast vs. refresh-failure UX, `aria-invalid`/`aria-describedby` enhancements, responsive header refinements, and duplicate list reloads *(no bugs claimed fixed; no files modified)*.
+5. **Backend & Frontend Testing Review (`COMPLETED`)** — Inspected Vitest configs and test suites. Recommended 5 additional test areas: invalid auth payloads, interview ownership/lifecycle, duplicate email & per-user list/dashboard isolation, modal failure/retry, and list/dashboard error recovery *(no new tests added or executed)*.
 
 ---
 
 ## 10. Known Limitations & Future Improvements
 
 ### Known Limitations
-- **Code0 activities pending completion** in VS Code (see Section 8; OpenRouter free daily quota currently exhausted, no supported local CLI agent installed).
+- **Follow-up items from CodeZero reviews (not yet implemented):** Non-transactional delete/interview-create writes, unbounded `GET /api/interviews`, server-local date filter end-of-day (`setHours`), optional `AbortController`/duplicate-reload polish, and 5 recommended test additions — full details in [`CODE0_USAGE.md`](CODE0_USAGE.md).
 - **Persistent MongoDB not yet verified** on the local dev Mac (automated tests run against `mongodb-memory-server`; Atlas & local setup steps are in [`SETUP_LOG.md`](SETUP_LOG.md)).
 - **Major-version dependency advisories:** All 13 `npm audit` nodes (`5` prod + `8` dev) require semver-major upgrades (`mongoose` 8→9, `zod` 3→4, `react-router-dom` 6→7, plus dev-only `mongodb-memory-server` 10→12 and `vitest` 3→5). A full per-GHSA reachability analysis and safe upgrade plan is in [`TEST_REPORT.md`](TEST_REPORT.md).
 - **Vite bundle size notice:** Recharts brings the client bundle to ~720 kB (~208 kB gzipped).
@@ -295,5 +296,5 @@ Complete and record genuine outputs for these **5 structured tasks** inside VS C
 - [`REQUIREMENTS.md`](REQUIREMENTS.md) — Extracted assessment requirements, risk register & traceability matrix
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System & ER diagrams, indexes, API design & security decisions
 - [`SETUP_LOG.md`](SETUP_LOG.md) — Actual Mac environment audit & setup actions
-- [`CODE0_USAGE.md`](CODE0_USAGE.md) — Honest Code0 status & 5 staged VS Code activities
+- [`CODE0_USAGE.md`](CODE0_USAGE.md) — 5 genuine CodeZero review activities & verification log
 - [`TEST_REPORT.md`](TEST_REPORT.md) — Automated tests, live E2E checks, bug fixes & security audit
